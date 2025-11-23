@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>教學訓練計畫主持人工作坊 - 報名表</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background: linear-gradient(135deg, #240b36 0%, #c31432 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* Floating Emojis Animation */
+        .emoji-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-emoji {
+            position: absolute;
+            font-size: 2rem;
+            animation: floatUp 15s linear infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 0.8; }
+            90% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Form Elements Styling */
+        .custom-input {
+            background: rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: white;
+            transition: all 0.3s ease;
+        }
+        .custom-input:focus {
+            background: rgba(255, 255, 255, 0.25);
+            border-color: #fbc2eb;
+            outline: none;
+            box-shadow: 0 0 15px rgba(251, 194, 235, 0.5);
+        }
+        .custom-input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        /* Radio Button Customization */
+        input[type="radio"] {
+            accent-color: #f472b6;
+            width: 1.2em;
+            height: 1.2em;
+        }
+
+        /* Select Option Styling */
+        select option {
+            background-color: #240b36;
+            color: white;
+        }
+
+        /* Neon Text */
+        .neon-text {
+            text-shadow: 0 0 10px rgba(255, 255, 255, 0.8), 
+                         0 0 20px rgba(255, 0, 255, 0.5), 
+                         0 0 30px rgba(255, 0, 255, 0.3);
+        }
+
+        /* Submit Button Gradient */
+        .btn-grad {
+            background-image: linear-gradient(to right, #FF512F 0%, #DD2476 51%, #FF512F 100%);
+            transition: 0.5s;
+            background-size: 200% auto;
+            color: white;           
+            box-shadow: 0 0 20px #eee;
+        }
+        .btn-grad:hover {
+            background-position: right center;
+            color: #fff;
+            transform: scale(1.02);
+            box-shadow: 0 0 30px #ff00de;
+        }
+        
+        /* Disabled button state */
+        .btn-disabled {
+            background-image: none;
+            background-color: #666;
+            cursor: not-allowed;
+            transform: none !important;
+            box-shadow: none;
+        }
+    </style>
+</head>
+<body class="text-white flex justify-center items-center py-10 px-4">
+
+    <div class="emoji-bg" id="emojiContainer"></div>
+
+    <main class="glass-card w-full max-w-3xl rounded-3xl p-8 relative z-10">
+        
+        <header class="text-center mb-10">
+            <div class="inline-block p-3 rounded-full bg-white/10 mb-4 animate-bounce">
+                <span class="text-4xl">🎓</span>
+            </div>
+            <h1 class="text-3xl md:text-4xl font-bold mb-2 neon-text tracking-wider">教學訓練計畫<br class="md:hidden">主持人工作坊</h1>
+            <p class="text-pink-200 text-lg font-light mt-2">Teaching Training Program Host Workshop</p>
+        </header>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10">
+            <div class="bg-white/10 p-4 rounded-xl flex flex-col items-center text-center hover:bg-white/20 transition duration-300 border border-white/10">
+                <i data-lucide="calendar" class="w-8 h-8 mb-2 text-pink-400"></i>
+                <h3 class="font-bold text-lg">日期</h3>
+                <p class="text-sm text-gray-200">2026/01/25</p>
+            </div>
+            <div class="bg-white/10 p-4 rounded-xl flex flex-col items-center text-center hover:bg-white/20 transition duration-300 border border-white/10">
+                <i data-lucide="clock" class="w-8 h-8 mb-2 text-purple-400"></i>
+                <h3 class="font-bold text-lg">時間</h3>
+                <p class="text-sm text-gray-200">9:00 ~ 16:00</p>
+            </div>
+            <div class="bg-white/10 p-4 rounded-xl flex flex-col items-center text-center hover:bg-white/20 transition duration-300 border border-white/10">
+                <i data-lucide="map-pin" class="w-8 h-8 mb-2 text-red-400"></i>
+                <h3 class="font-bold text-lg">地點</h3>
+                <p class="text-sm text-gray-200">奇美醫院第五醫療大樓<br>6樓563會議室</p>
+            </div>
+        </div>
+
+        <!-- Registration Form -->
+        <form id="registrationForm" class="space-y-6">
+            <div class="bg-black/20 p-6 rounded-2xl border border-white/5">
+                <h2 class="text-xl font-bold mb-6 flex items-center border-b border-white/20 pb-2">
+                    <span class="mr-2">📝</span> 報名資料
+                </h2>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- 1. 姓名 -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-pink-200" for="name">1. 姓名</label>
+                        <input type="text" id="name" required placeholder="請輸入您的姓名" class="custom-input w-full rounded-lg px-4 py-3">
+                    </div>
+
+                    <!-- 2. 機構名 -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-pink-200" for="org">2. 機構名</label>
+                        <input type="text" id="org" required placeholder="例如：奇美醫院" class="custom-input w-full rounded-lg px-4 py-3">
+                    </div>
+
+                    <!-- 3. 職稱 -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-pink-200" for="jobTitle">3. 職稱</label>
+                        <input type="text" id="jobTitle" required placeholder="例如：主治醫師/護理長" class="custom-input w-full rounded-lg px-4 py-3">
+                    </div>
+
+                    <!-- 4. 負責的職類 (Dropdown) -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-pink-200" for="jobCategory">4. 負責的職類</label>
+                        <div class="relative">
+                            <select id="jobCategory" required class="custom-input w-full rounded-lg px-4 py-3 appearance-none cursor-pointer">
+                                <option value="" disabled selected>請選擇職類...</option>
+                                <option value="藥事">💊 藥事</option>
+                                <option value="醫事放射">☢️ 醫事放射</option>
+                                <option value="醫事檢驗">🔬 醫事檢驗</option>
+                                <option value="護理">👩‍⚕️ 護理</option>
+                                <option value="營養">🥗 營養</option>
+                                <option value="呼吸治療">🫁 呼吸治療</option>
+                                <option value="聽力">👂 聽力</option>
+                                <option value="物理治療">💪 物理治療</option>
+                                <option value="職能治療">🖐️ 職能治療</option>
+                                <option value="臨床心理">🧠 臨床心理</option>
+                                <option value="語言治療">🗣️ 語言治療</option>
+                                <option value="其他">📂 其他</option>
+                            </select>
+                            <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-2 text-white">
+                                <i data-lucide="chevron-down" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5. 是否擔任主持人 -->
+                    <div class="md:col-span-2 space-y-2">
+                        <label class="block text-sm font-medium text-pink-200">5. 您目前是否擔任教學訓練計畫主持人？</label>
+                        <div class="flex space-x-6 bg-white/5 p-3 rounded-lg">
+                            <label class="flex items-center cursor-pointer space-x-2 hover:text-pink-300 transition">
+                                <input type="radio" name="isHost" value="是" required>
+                                <span>是 (Yes)</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer space-x-2 hover:text-pink-300 transition">
+                                <input type="radio" name="isHost" value="否">
+                                <span>否 (No)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 6. 參與方式 -->
+                    <div class="md:col-span-2 space-y-2">
+                        <label class="block text-sm font-medium text-pink-200">6. 您預計以何種方式參與？</label>
+                        <div class="flex space-x-6 bg-white/5 p-3 rounded-lg">
+                            <label class="flex items-center cursor-pointer space-x-2 hover:text-pink-300 transition">
+                                <input type="radio" name="participation" value="實體" required>
+                                <span>🏫 實體 (Physical)</span>
+                            </label>
+                            <label class="flex items-center cursor-pointer space-x-2 hover:text-pink-300 transition">
+                                <input type="radio" name="participation" value="線上">
+                                <span>💻 線上 (Online)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 7. Email -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-pink-200" for="email">7. Email</label>
+                        <input type="email" id="email" required placeholder="name@example.com" class="custom-input w-full rounded-lg px-4 py-3">
+                    </div>
+
+                    <!-- 8. 聯繫電話 -->
+                    <div class="space-y-2">
+                        <label class="block text-sm font-medium text-pink-200" for="phone">8. 聯繫電話</label>
+                        <input type="tel" id="phone" required placeholder="09xx-xxx-xxx" class="custom-input w-full rounded-lg px-4 py-3">
+                    </div>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="pt-4">
+                <button type="submit" id="submitBtn" class="btn-grad w-full rounded-xl py-4 font-bold text-xl tracking-widest uppercase">
+                    🚀 立即報名 Submit
+                </button>
+            </div>
+        </form>
+
+        <!-- Footer -->
+        <footer class="mt-10 pt-6 border-t border-white/10 text-center text-sm text-gray-300">
+            <div class="flex flex-col md:flex-row justify-center items-center gap-2 md:gap-8">
+                <p>🏢 主辦單位: 奇美醫院教學部</p>
+                <p>👤 聯絡人: 陳大頭</p>
+                <p>📞 電話: 06-281-2811 分機 57112233</p>
+            </div>
+            <p class="mt-4 text-xs opacity-50">© 2025 Workshop Registration. Designed with ✨</p>
+        </footer>
+
+    </main>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="fixed inset-0 z-50 flex items-center justify-center hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="bg-gray-900 border border-pink-500 p-8 rounded-3xl text-center relative z-10 max-w-sm mx-4 transform transition-all scale-100 shadow-2xl shadow-pink-500/50">
+            <div class="text-6xl mb-4 animate-bounce">🎉</div>
+            <h2 class="text-2xl font-bold text-white mb-2">報名成功！</h2>
+            <p class="text-gray-300 mb-6">感謝您的報名，我們已收到您的資訊。<br>期待在工作坊見到您！</p>
+            <button onclick="closeModal()" class="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white font-bold py-2 px-6 rounded-full transition transform hover:scale-105">
+                關閉視窗
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Background Floating Emojis
+        const emojiContainer = document.getElementById('emojiContainer');
+        const emojis = ['✨', '🎓', '🏥', '💊', '📝', '💡', '🟣', '🟣'];
+        
+        function createEmoji() {
+            const span = document.createElement('span');
+            span.className = 'floating-emoji';
+            span.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            span.style.left = Math.random() * 100 + '%';
+            const duration = Math.random() * 10 + 10;
+            span.style.animationDuration = duration + 's';
+            span.style.fontSize = (Math.random() * 2 + 1) + 'rem';
+            emojiContainer.appendChild(span);
+            setTimeout(() => span.remove(), duration * 1000);
+        }
+        for(let i=0; i<15; i++) setTimeout(createEmoji, Math.random() * 5000);
+        setInterval(createEmoji, 1500);
+
+        // --- Form Submission Logic ---
+        
+        // ★★★ 請在此處貼上您的 Apps Script 網址 ★★★
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbyfhdRz7Jl4Au8CIWKli3vg0_o8E7OBJ3fe_J0rK7GkVdjnqJSgTn-cjpVgze4Ned3Z/exec'; 
+
+        const form = document.getElementById('registrationForm');
+        const modal = document.getElementById('successModal');
+        const submitBtn = document.getElementById('submitBtn');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // 1. Disable button
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '⏳ 資料傳送中...';
+            submitBtn.classList.add('btn-disabled');
+            submitBtn.classList.remove('btn-grad');
+
+            // 2. Collect Data
+            const formData = {
+                name: document.getElementById('name').value,
+                organization: document.getElementById('org').value,
+                jobTitle: document.getElementById('jobTitle').value,
+                jobCategory: document.getElementById('jobCategory').value,
+                isHost: document.querySelector('input[name="isHost"]:checked')?.value,
+                participation: document.querySelector('input[name="participation"]:checked')?.value,
+                email: document.getElementById('email').value,
+                phone: document.getElementById('phone').value
+            };
+
+            // 3. Send Data to Google Apps Script
+            // 使用 no-cors 模式，因為 GAS 回傳會有 CORS 問題，但資料仍會寫入
+            fetch(scriptURL, {
+                method: 'POST',
+                mode: 'no-cors', 
+                headers: {
+                    'Content-Type': 'text/plain;charset=utf-8', // 使用 text/plain 避免觸發 preflight
+                },
+                body: JSON.stringify(formData)
+            })
+            .then(response => {
+                // 由於 mode: 'no-cors'，response 會是 opaque，無法讀取內容，但通常代表成功送出
+                console.log('Sent successfully', response);
+                showSuccess();
+            })
+            .catch(error => {
+                console.error('Error!', error.message);
+                alert('傳送失敗，請稍後再試或聯繫主辦單位。');
+                resetButton();
+            });
+
+            function showSuccess() {
+                modal.classList.remove('hidden');
+                form.reset();
+                resetButton();
+            }
+
+            function resetButton() {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.classList.remove('btn-disabled');
+                submitBtn.classList.add('btn-grad');
+            }
+        });
+
+        function closeModal() {
+            modal.classList.add('hidden');
+        }
+    </script>
+</body>
+</html>
